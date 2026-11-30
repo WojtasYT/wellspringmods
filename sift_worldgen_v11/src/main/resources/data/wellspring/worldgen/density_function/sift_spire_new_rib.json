@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:mul",
+      "argument1": -0.24,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 0.28,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1,
+          "argument2": {
+            "type": "minecraft:abs",
+            "argument": {
+              "type": "minecraft:noise",
+              "noise": "wellspring:sift_fin",
+              "xz_scale": 2.8,
+              "y_scale": 0
+            }
+          }
+        }
+      }
+    },
+    "min": -0.052,
+    "max": 0
+  }
+}
