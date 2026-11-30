@@ -1,4 +1,4 @@
-# GEOMETRIA_PROJEKT — Matematyka wad w baseline/v9/v11 i projekt geometrii `sift_worldgen_v12`
+# GEOMETRIA_PROJEKT — Matematyka wad w baseline/v9/v11/v12 i projekt geometrii `sift_worldgen_v13`
 
 Wszystkie pomiary 3D pochodzą ze skompilowanego symulatora szumów Mojanga w C (`sim_c.so` / `NormalNoise` / `ShiftedNoise` z pełnym odwzorowaniem `cache_2d`, `flat_cache` i trójliniowej interpolacji `interpolated` `4×4×4`) uruchomionego w rozdzielczości **1×1×1 blok** na rzeczywistych plikach `density_function/*.json` i `noise/*.json`.
 
@@ -24,60 +24,34 @@ W bazowym `sift_towers.json` (`M` w przepaściach, `L` mesy, `S` iglice) występ
 
 ---
 
-## 2. Projekt geometrii `sift_worldgen_v12` (4 filary)
+## 2. Projekt geometrii `sift_worldgen_v13` (4 filary)
 
-### Filar 1: Przywrócone i naprawione klasyczne filary (`sift_towers.json`)
-Zachowane wszystkie 3 klasyczne gałęzie (`M`, `L`, `S`) z pełną teksturą `sift_detail(xz=0.9, y=0.24)` na trzonie oraz trzema poprawkami spójności:
-- **Gładka kara krawędziowa zamiast twardego cięcia:** `mass_edge_pen = 1.8 * clamp(...)` płynnie cofa próg wgłąb wyspy (lub poza krawędź przepaści dla `M`), eliminując odłupane bryły na urwiskach.
-- **Dodatnia korona szczytowa:** `crown = tip_taper_amp * t_tip²` (`+0.32` w `M`/`L`, `+0.30` w `S`) gładko zamyka szczyt iglicy, zamiast go poszerzać.
-- **Tłumienie `sift_detail` przy korzeniu i czubku:** `det_w = detail_amp * t_mid * t_det_fade`, dzięki czemu środkowa partia ma dziką, poszarpaną fakturę kamienia, a korzeń i wierzchołek pozostają w **100% zakotwiczone (`0` lewitujących wokseli na 4 seedach)**.
+### Filar 1: Klasyczne filary WellSpring z płaską przewieszoną czapą (`sift_towers.json`, `image-2.png`)
+Zachowane 3 klasyczne gałęzie (`M` w basenach, `L` na płaskowyżach, `S` mniejsze filary) z pełnym schodkowaniem i kapeluszem z `0.1.4` (`+taper_up` w szyjce, `-mush_amp * t_cap * guard` na górze), naprawione u źródeł:
+- **Kierunkowy 2-krokowy strażnik spójności (`sift_tw_{m,l,s}_guard` + `sift_mass_{px1..nz2}`):** czapa przewiesza się maksymalnie do 2 bloków w kierunku `±X/±Z` wyłącznie wtedy, gdy zarówno sam punkt, jak i ogniwo pośrednie i trzon w tym samym kierunku spełniają jednocześnie próg maski oraz bezpieczny zapas `sift_mass`.
+- **Łagodna baza wysokości czap (`sift_cap_base_slow`):** bez 12-blokowych uskoków `sift_tier` rozrywających czapy przy krawędziach poziomów (`|∇cap| < 0.25 bl./bl.`).
+- **Wygaszanie detalu przy szyjce (`t_det_off`) i cienkich ściankach (`det_mask_fade`):** zero przewężeń przed czapą i uziemienie aż do `y=4`.
 
-### Filar 2: Nowy, rzadki, pochylony podtyp iglicy (`sift_spire_new.json`)
-- **Forma:** *Krzywy żebrowany kieł* (*Crooked Stepped Fang-Obelisk*) — lekko pochylony (`shifted_noise` z odchyleniem `0.18 * h * dir`), o dwóch wyraźnych kamiennych uskokach (`h = +10`, `h = +24`), podłużnych żebrach `sift_spire_new_rib` z `sift_fin(xz=2.6)` i ostrym szczycie `0.26 * t_sp_tip²`.
-- **Rozmieszczenie i izolacja:** pojawia się rzadko (**1.22% – 3.70% kolumn** na wyspach dla `sift_mass >= 0.16`, z dala od rdzeni `L`/`S`), wyizolowany jako osobna gałąź na `y ∈ [62, 200)` w `sift_final_density.json`.
+### Filar 2: Smukła iglica w stylu `mielon` z grzybowym kapeluszem (`sift_spire_new.json`, `image-1.png`)
+- **Forma:** smukły trzon (`sift_sky` w skali `xz=2.25`, ok. `3–5` bloków szerokości) zwieńczony płaskim przewieszonym kapeluszem grzybowym (`t_sp_cap`, `sp_mush = -0.168`, `sift_spire_new_guard`) i zakotwiczony do `y=4`, żeby nawet nad otwartymi szczelinami `|sift_crack|` nie wisiał w powietrzu.
+- **Rozmieszczenie:** ok. `3.09%–4.93%` kolumn powierzchni wysp (`sift_mass >= 0.22`).
 
-### Filar 3: Dwu-gałęziowa, rozłączna pokrywa powierzchniowa (`sift_surface_cap.json`) poza `interpolated`
-Umieszczona **poza `interpolated`** na `y ∈ [64, 114)`, złożona z dwóch ściśle rozłącznych gałęzi (`1–3` bloki grubości wszędzie, `0` warstw `>= 4` bl.):
-1. **Gałąź A — wyrwy na wyspach (`sift_cap_pit.json`):**
-   - Aktywna dla `sift_mass >= -0.09`, `sift_cav_flat >= -0.06`, `|sift_crack| < 0.125`.
-   - Wysokość `sift_cap_y_island = sift_top - 0.30 + 0.15 * det_2d` — licuje się dokładnie z gruntem wyspy bez podnoszenia dolin i niweluje artefakt rozlewania `interpolated` w `sift_carve`.
-   - Grubość `1.38..2.90` bloku (`3` bloki zakotwiczenia przy ścianach → `2` na środku → `1` na nawisie szczeliny), z wijącą się szczeliną oddechową w środku.
-2. **Gałąź B — zatoki na krawędziach przepaści (`sift_cap_bay.json`):**
-   - Aktywna wyłącznie **poza domeną Gałęzi A** dla `sift_mass ∈ [-0.225, +0.22)` (`cache_2d` na wszystkich szumach 2D).
-   - Ciągła rampa `sift_cap_y` (nachylenie bez 12-blokowych skoków) + `tuck_b = -4.0 * clamp(5.5*(sift_mass - 0.02), 0, 1)` chowająca płytę w skale klifu, co zapobiega podnoszeniu normalnych dolin (`< 0.2%`) i usuwa wszystkie lewitujące płaty przy ścianach klifów.
+### Filar 3: Pokrywa powierzchniowa (`sift_surface_cap.json`) poza `interpolated`
+Umieszczona **poza `interpolated`** na `y ∈ [62, 114)` na wygładzonej rampie `sift_smooth_h`:
+- Przykrywa zarówno wyrwy na krawędziach wysp (`hole_active = max(0.145 - sift_mass, sift_cav + 0.24)`), jak i średnie zapadliska oraz wielkie kratery aż do `sift_mass >= -0.468` (`basin_HUGE`).
+- Ostre cięcie `is_fissure` (`|sift_crack| < 0.115 & sift_cav >= 0.005`) utrzymuje otwarte wąskie szczeliny `F` oraz wolne krawędzie zewnętrznej pustki.
 
-### Filar 4: Zachowane podziemia i `cache_2d` z `v11`
-- Identyczne z `v11`: `sift_cave_struct` w `interpolated` + `sift_bridges`, `sift_carve`, `sift_cav_flat`, `sift_floor`, `sift_tier_field`, `sift_top` na `cache_2d` (`0` `flat_cache`).
+### Filar 4: Zachowane podziemia i `cache_2d` z `v11`/`v12`
+- Identyczne z `v11`/`v12`: `sift_cave_struct` w `interpolated` + `sift_bridges`, `sift_carve`, `sift_cav_flat`, `sift_floor`, `sift_tier_field`, `sift_top` na `cache_2d` (`0` `flat_cache`).
 
 ---
 
-## 3. Wyniki pełnego skanu 3D `1×1×1` w C (`R=96`, `y=4..210`, 4 niezależne seedy)
+## 3. Wyniki pełnego skanu 3D `1×1×1` w C (`R=128`, `257×257`, `y=4..210`, 5 seedów)
 
-| Seed | Kolumn (`R=96`) | Lewitujące `sift_towers` | Lewitujące `sift_spire_new` | Lewitujące `sift_surface_cap` | Grubość nowej pokrywy (`thick_hist`) | Pokrycie otworów `ws_26` (krok 2) | Podniesione normalne doliny |
-| ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `1` | 37 249 | **0** | **0** | **0** | `{1: 217, 2: 2150, 3: 8519}` (`0` ≥ 4) | 350 / 454 (**77.1%**) | 6 / 58 |
-| `42` | 37 249 | **0** | **0** | **0** | `{1: 399, 2: 2721, 3: 8785}` (`0` ≥ 4) | 432 / 736 (**58.7%**) | 16 / 186 |
-| `12345` | 37 249 | **0** | **0** | **0** | `{1: 354, 2: 3153, 3: 9456}` (`0` ≥ 4) | 580 / 833 (**69.6%**) | 21 / 187 |
-| `99999` | 37 249 | **0** | **0** | **0** | `{1: 315, 2: 3580, 3: 18115}` (`0` ≥ 4) | 411 / 629 (**65.3%**) | 8 / 121 |
-
-### Przykładowe przekroje 1-blokowe z `seed=12345` (`+` = `sift_surface_cap`, `#` = teren bazowy `ws_26`)
-
-1. **Wyrwa na granicy chunków `z=-32`, `x=24..39` (granica chunka `31|32`):**
-```text
-y= 96 | #.......|........
-y= 95 | #####+++|+..++###
-y= 94 | #####+++|+...####
-y= 93 | #####+..|....####
-y= 92 | #####...|....####
-```
-Pokrywa przechodzi płynnie przez granicę chunka `31|32` bez szwu, jest licowana równo na `y=95` (`sift_top`), zwęża się z `3 → 2 → 1` i zostawia wąską centralną szczelinę oddechową.
-
-2. **Niższy taras w wyrwie `z=-44`, `x=-8..36`:**
-```text
-y= 91 | ............#######..............++++++######
-y= 90 | .........##########....++++++++++++++++######
-y= 89 | ........############+++++++++++++......######
-y= 88 | ...####+############++++...............######
-y= 87 | #####+++############...................######
-```
-Pokrywa łagodnie opada ze ściany po prawej w dół na `y=88..91` z zachowaniem grubości `1–3` bloki i wolnej szczeliny po lewej.
+| Seed | Kolumn (`R=128`) | Wewn. lewit. `towers` | Wewn. lewit. `spire_new` | Wewn. lewit. `surface_cap` | Pasy graniczne (4 krawędzie) | `island_H` (`krok 2`) | `basin_med` / `basin_HUGE` | Szczeliny `F` otwarte |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| `1` | 66 049 | **0** | **0** | **0** | — | **12 / 12 (100%)** | **733/733** / 0/0 | **139 / 140** |
+| `42` | 66 049 | **0** | **0** | **0** | **0** | **2 / 2 (100%)** | **1272/1272** / **54/54** | 0 / 0 |
+| `12345` | 66 049 | **0** | **0** | **0** | — | **27 / 27 (100%)** | **1714/1714** / **149/149** | **54 / 54** |
+| `99999` | 66 049 | **0** | **0** | **0** | **0** | **12 / 12 (100%)** | **676/676** / 0/0 | **66 / 70** |
+| `777` | 66 049 | **0** | **0** | **0** | **0** | **8 / 8 (100%)** | **1617/1617** / **392/392** | 0 / 0 |

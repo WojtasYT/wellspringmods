@@ -1,0 +1,138 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "wellspring:sift_mass",
+  "min_inclusive": -0.505,
+  "max_exclusive": 100.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "min_inclusive": 62,
+    "max_exclusive": 114,
+    "when_in_range": {
+      "type": "minecraft:min",
+      "argument1": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": "minecraft:y",
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "wellspring:sift_cap_y",
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -1,
+                "argument2": "wellspring:sift_cap_thick"
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": "wellspring:sift_cap_y",
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": "minecraft:y"
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": 24.0,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "wellspring:sift_mass",
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": 0.468,
+                "argument2": {
+                  "type": "minecraft:add",
+                  "argument1": {
+                    "type": "minecraft:mul",
+                    "argument1": 0.024,
+                    "argument2": "wellspring:sift_cap_chasm2d"
+                  },
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": 0.012,
+                    "argument2": "wellspring:sift_cap_det2d"
+                  }
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 18.0,
+            "argument2": {
+              "type": "minecraft:max",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": 0.145,
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -1,
+                  "argument2": "wellspring:sift_mass"
+                }
+              },
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "wellspring:sift_cav",
+                "argument2": 0.24
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 1.0,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 150.0,
+              "argument2": {
+                "type": "minecraft:max",
+                "argument1": 0.0,
+                "argument2": {
+                  "type": "minecraft:min",
+                  "argument1": {
+                    "type": "minecraft:add",
+                    "argument1": 0.115,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -1,
+                      "argument2": {
+                        "type": "minecraft:abs",
+                        "argument": "wellspring:sift_cap_crack2d"
+                      }
+                    }
+                  },
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": "wellspring:sift_cav",
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -1,
+                      "argument2": 0.005
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "when_out_of_range": -1.0
+  },
+  "when_out_of_range": -1.0
+}
