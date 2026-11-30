@@ -1,7 +1,7 @@
 # ANALIZA_WORLDGEN — Porównanie 3 zestawów, przyczyna 450k ostrzeżeń MIN, koszt chunkgen i procedura weryfikacji
 
 Data: **2026-11-29**  
-Pakiet docelowy: `sift_worldgen_v11/` (`sift_worldgen_v11.zip`, SHA-256: `4948b3e730ea1c19b7d90364935c9596c5df84d512b02c5c9f6ba1bbeba60d94`)
+Pakiet docelowy: `sift_worldgen_v11/` (`sift_worldgen_v11.zip`, SHA-256: `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819`)
 
 ---
 
@@ -74,11 +74,11 @@ Audyt przedziałowy wszystkich wersji w repozytorium (dla `y ∈ [-4064, 4062]` 
 1. Rozpakuj `sift_worldgen_v11.zip`.
 2. Uruchom najpierw podgląd bezpieczny (bez zapisu):
    ```powershell
-   .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring" -DryRun
+   powershell -ExecutionPolicy Bypass -File .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring" -DryRun
    ```
-3. Zainstaluj (tworzy automatyczny backup `_backup_sift_worldgen_v11_<data>` i weryfikuje brak zmian portalu):
+3. Zainstaluj (tworzy automatyczny backup `_backup_sift_worldgen_v11_<data>`, instaluje 21 plików `density_function`, usuwa pozostałości `v5–v9`, naprawia odwołania `CUSTOM:Siftnights` / `wellspring:deleted_mod_element` w biomach i weryfikuje brak zmian portalu):
    ```powershell
-   .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring"
+   powershell -ExecutionPolicy Bypass -File .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring"
    ```
 4. W MCreatorze uruchom **Build → Rebuild workspace**.
 5. Odpal test w **nowym świecie** (lub przeteleportuj się min. 500 bloków poza granice chunków wygenerowanych wcześniej przez `v5–v9`).
@@ -90,5 +90,16 @@ Audyt przedziałowy wszystkich wersji w repozytorium (dla `y ∈ [-4064, 4062]` 
    - portal Sift i tekstura `chiseledrama` działają tak jak przed instalacją.
 8. Gdyby było potrzebne natychmiastowe cofnięcie zmian:
    ```powershell
-   .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring" -Rollback "_backup_sift_worldgen_v11_RRRRMMDD_GGMMSS"
+   powershell -ExecutionPolicy Bypass -File .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace "C:\Users\Jakub\MCreatorWorkspaces\wellspring" -Rollback "_backup_sift_worldgen_v11_RRRRMMDD_GGMMSS"
    ```
+
+---
+
+## 6. Diagnoza błędu ładowania rejestrów `wellspring:pitcher` (`wellspring:deleted_mod_element`) po `Rebuild workspace`
+
+- **Objaw:** przy tworzeniu świata Minecraft 26.1.2 zgłasza błąd parsowania `wellspring:worldgen/biome/pitcher.json`:
+  `Unknown registry key in ResourceKey[minecraft:root / minecraft:particle_type]: wellspring:deleted_mod_element` w `minecraft:visual/ambient_particles`.
+- **Źródło problemu (uśpione w `workspace-29.11.2026.zip` i `0.1.4`):** stary element cząsteczek MCreatora `Siftnights` został wcześniej usunięty i zastąpiony przez `SiftMotes.java` (`wellspring:sift_mote`), jednak w `elements/Pitcher.mod.json` i `elements/Biomtorch.mod.json` pozostały pola `"spawnParticles": true` i `"particleToSpawn": "CUSTOM:Siftnights"` (a w `Roseatebarrens.mod.json` `"particleToSpawn": "CUSTOM:Siftnights"` przy `spawnParticles: false`). Poprzednio usunięto `ambient_particles` wyłącznie ręcznie z `pitcher.json` i `biomtorch.json` (zostawiając `*.json.bak`), przy czym `Biomtorch` miał `locked_code: true`, a **`Pitcher` miał `locked_code: false`**.
+- **Dlaczego wystąpił po instalacji `v11`:** samo `sift_worldgen_v11` nie zmienia biomów, ale uruchomienie **Rebuild workspace** w MCreatorze regeneruje wszystkie odblokowane elementy (`locked_code: false`) z `elements/*.mod.json` — przez co MCreator odtworzył blok `minecraft:visual/ambient_particles` z `wellspring:deleted_mod_element` w `pitcher.json`.
+- **Rozwiązanie (wbudowane automatycznie w `INSTALACJA_SIFT_WORLDGEN_V11.ps1`):** skrypt wyłącza `"spawnParticles": false` i podmienia brakujące `"CUSTOM:Siftnights"` na `"ASH"` w `elements/{Pitcher,Biomtorch,Roseatebarrens}.mod.json` oraz usuwa `wellspring:deleted_mod_element` z `worldgen/biome/*.json` (z backupem i pełną obsługą `-Rollback`).
+

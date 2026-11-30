@@ -16,7 +16,7 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
 | `workspace-caly-ponownie-26.1.2026.zip` | 7 466 376 | `669034830eac1bf8a0f98d8e1ef6c193a4b8a51d70e2d99afae61097d60e92d7` | Wcześniejszy snapshot workspace (2026-10-03 / 2026-11-26), sprzed dodania `roseatebarrens` i przed zmianą `cache_2d` → `flat_cache` w `sift_top`/`sift_floor`/`sift_tier_field`. |
 | `sift_surface_portal_v9.zip` | 11 495 | `07092facc440a07e9c789e586804c95223b51ff6bad5558fc09152ba2a0756c6` | Paczka prior-agent `v9`: `sift_surface_cap.json`, `sift_tower_column.json`, `sift_final_density.json`, `sift_carve.json` + portal Java. |
 | `sift_worldgen_restore_v10.zip` | 7 481 | `c335f65a663dbdf6ea9c974950505e68258a8543763d5db374954bbc2030` | Paczka prior-agent `v10`: przywrócenie 1:1 baseline (`ws_27_11`) w plikach `density_function`. **Jawnie odrzucona przez użytkownika jako rozwiązanie końcowe.** |
-| `sift_worldgen_v11.zip` | — | `4948b3e730ea1c19b7d90364935c9596c5df84d512b02c5c9f6ba1bbeba60d94` | **Nowa paczka poprawki worldgenu (`sift_worldgen_v11`)** zawierająca 21 plików `density_function/*.json` oraz instalator PowerShell z backupem i rollbackiem. |
+| `sift_worldgen_v11.zip` | — | `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819` | **Nowa paczka poprawki worldgenu (`sift_worldgen_v11`)** zawierająca 21 plików `density_function/*.json` oraz instalator PowerShell z backupem, rollbackiem i naprawą uśpionego błędu biomu `Pitcher` (`deleted_mod_element`). |
 
 *(Wszystkie sumy SHA-256 zmierzono poleceniem `sha256sum` w bieżącej sesji.)*
 
@@ -35,7 +35,7 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
 | --- | --- |
 | `sift_surface_portal_v9.zip` | `07092facc440a07e9c789e586804c95223b51ff6bad5558fc09152ba2a0756c6` |
 | `sift_worldgen_restore_v10.zip` | `c335f65a663dbdf6ea9c9749507aff769558253edf3a763d5db374954bbc2030` |
-| `sift_worldgen_v11.zip` | `4948b3e730ea1c19b7d90364935c9596c5df84d512b02c5c9f6ba1bbeba60d94` |
+| `sift_worldgen_v11.zip` | `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819` |
 | `wellspring-0.1.4-neoforge-26.1.2 — kopia.zip` | `dea0c59297eb793351d2ff4f0a1f121950964375183cdf59b7cfe3671ae3593` |
 | `workspace-29.11.2026.zip` | `f7b41c3001dbaed4e68cf6c6867fd0dfb50b4408cb16354e8a67e937f7d54f4` |
 | `workspace-caly-ponownie-26.1.2026.zip` | `669034830eac1bf8a0f98d8e1ef6c193a4b8a51d70e2d99afae61097d60e92d7` |

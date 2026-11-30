@@ -174,6 +174,81 @@ foreach ($staleRel in $staleFiles) {
     }
 }
 
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+# Auto-repair latent MCreator biome particle reference (CUSTOM:Siftnights -> wellspring:deleted_mod_element)
+# Note: Siftnights was previously replaced by Java SiftMotes (wellspring:sift_mote),
+# but Pitcher.mod.json / Biomtorch.mod.json still had spawnParticles=true & CUSTOM:Siftnights.
+# Because Pitcher is unlocked (locked_code=false), running MCreator 'Rebuild workspace'
+# regenerates biome/pitcher.json with wellspring:deleted_mod_element and crashes Minecraft 26.1.2.
+$elementsDir = Join-Path $Workspace 'elements'
+if (Test-Path -LiteralPath $elementsDir -PathType Container) {
+    $modJsonFiles = Get-ChildItem -LiteralPath $elementsDir -Filter '*.mod.json' -File | Sort-Object Name
+    foreach ($mf in $modJsonFiles) {
+        $rawMod = ([System.IO.File]::ReadAllText($mf.FullName, [System.Text.Encoding]::UTF8)).TrimStart([char]0xFEFF)
+        $parsedMod = $null
+        try { $parsedMod = $rawMod | ConvertFrom-Json } catch { continue }
+        if ($null -eq $parsedMod -or $parsedMod._type -ne 'biome' -or $null -eq $parsedMod.definition) { continue }
+
+        $pToSpawn = [string]$parsedMod.definition.particleToSpawn
+        if ($pToSpawn -match '^CUSTOM:([A-Za-z0-9_]+)$') {
+            $targetElemName = $matches[1]
+            $targetElemFile = Join-Path $elementsDir "$targetElemName.mod.json"
+            if (-not (Test-Path -LiteralPath $targetElemFile -PathType Leaf)) {
+                $relMod = "elements\$($mf.Name)"
+                $fixedMod = [regex]::Replace($rawMod, '("spawnParticles"\s*:\s*)true', '${1}false')
+                $fixedMod = [regex]::Replace($fixedMod, '("particleToSpawn"\s*:\s*)"CUSTOM:[^"]+"', '${1}"ASH"')
+                if ($fixedMod -ne $rawMod) {
+                    $null = $fixedMod | ConvertFrom-Json
+                    if (-not $backedUp.Contains($relMod)) { $backedUp.Add($relMod) }
+                    if (-not $DryRun) {
+                        $bkFile = Join-Path $backupDir $relMod
+                        New-Item -ItemType Directory -Path (Split-Path -Parent $bkFile) -Force | Out-Null
+                        Copy-Item -LiteralPath $mf.FullName -Destination $bkFile -Force
+                        [System.IO.File]::WriteAllText($mf.FullName, $fixedMod, $utf8NoBom)
+                    }
+                    Write-Host "NAPRAWIONO MCREATOR BIOME (usuniety element '$targetElemName'): $relMod" -ForegroundColor Green
+                }
+            }
+        }
+    }
+}
+
+$biomeRelRoot = 'src\main\resources\data\wellspring\worldgen\biome'
+$biomeTargetDir = Join-Path $Workspace $biomeRelRoot
+if (Test-Path -LiteralPath $biomeTargetDir -PathType Container) {
+    $biomeFiles = Get-ChildItem -LiteralPath $biomeTargetDir -Filter '*.json' -File | Sort-Object Name
+    $patFirstOrMid = '(?s)[ \t]*"minecraft:visual/ambient_particles"\s*:\s*\[(?:[^\[\]]|\[[^\]]*\])*?wellspring:deleted_mod_element(?:[^\[\]]|\[[^\]]*\])*?\]\s*,\s*\r?\n'
+    $patLast       = '(?s),\s*\r?\n[ \t]*"minecraft:visual/ambient_particles"\s*:\s*\[(?:[^\[\]]|\[[^\]]*\])*?wellspring:deleted_mod_element(?:[^\[\]]|\[[^\]]*\])*?\]'
+    $patSole       = '(?s)[ \t]*"minecraft:visual/ambient_particles"\s*:\s*\[(?:[^\[\]]|\[[^\]]*\])*?wellspring:deleted_mod_element(?:[^\[\]]|\[[^\]]*\])*?\]\s*\r?\n?'
+
+    foreach ($bf in $biomeFiles) {
+        $rawBiome = ([System.IO.File]::ReadAllText($bf.FullName, [System.Text.Encoding]::UTF8)).TrimStart([char]0xFEFF)
+        if ($rawBiome -match 'wellspring:deleted_mod_element') {
+            $fixedBiome = [regex]::Replace($rawBiome, $patFirstOrMid, '')
+            if ($fixedBiome -eq $rawBiome) {
+                $fixedBiome = [regex]::Replace($rawBiome, $patLast, '')
+            }
+            if ($fixedBiome -eq $rawBiome) {
+                $fixedBiome = [regex]::Replace($rawBiome, $patSole, '')
+            }
+            if ($fixedBiome -match 'deleted_mod_element') {
+                throw "Nie udalo sie automatycznie usunac 'deleted_mod_element' z '$($bf.FullName)'."
+            }
+            $null = $fixedBiome | ConvertFrom-Json
+            $relBiome = Join-Path $biomeRelRoot $bf.Name
+            if (-not $backedUp.Contains($relBiome)) { $backedUp.Add($relBiome) }
+            if (-not $DryRun) {
+                $bkFile = Join-Path $backupDir $relBiome
+                New-Item -ItemType Directory -Path (Split-Path -Parent $bkFile) -Force | Out-Null
+                Copy-Item -LiteralPath $bf.FullName -Destination $bkFile -Force
+                [System.IO.File]::WriteAllText($bf.FullName, $fixedBiome, $utf8NoBom)
+            }
+            Write-Host "USUNIETO 'wellspring:deleted_mod_element' z biomu: $relBiome" -ForegroundColor Green
+        }
+    }
+}
+
 if (-not $DryRun) {
     $manifest = [ordered]@{
         version = 'sift_worldgen_v11'
@@ -182,7 +257,8 @@ if (-not $DryRun) {
         backedUpFiles = @($backedUp)
         addedFiles = @($added)
     }
-    $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $backupDir '_manifest_v11.json') -Encoding UTF8
+    $manifestJson = $manifest | ConvertTo-Json -Depth 4
+    [System.IO.File]::WriteAllText((Join-Path $backupDir '_manifest_v11.json'), $manifestJson, $utf8NoBom)
 }
 
 # Verify protected portal files remained untouched
@@ -197,7 +273,7 @@ foreach ($pRel in $protectedHashesBefore.Keys) {
 Write-Host "`nGotowe! Portal Sift (Java) oraz tekstury pozostaly nienaruszone." -ForegroundColor Cyan
 Write-Host "Backup i manifest rollbacku zapisano w: $backupDir" -ForegroundColor Cyan
 Write-Host "Aby cofnac zmiany jednym poleceniem, uruchom:" -ForegroundColor Yellow
-Write-Host "  .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace `"$Workspace`" -Rollback `"$backupDir`"" -ForegroundColor White
+Write-Host "  powershell -ExecutionPolicy Bypass -File .\INSTALACJA_SIFT_WORLDGEN_V11.ps1 -Workspace `"$Workspace`" -Rollback `"$backupDir`"" -ForegroundColor White
 Write-Host "`nNastepny krok:" -ForegroundColor Yellow
 Write-Host "  1. W MCreatorze wykonaj 'Rebuild workspace' (Build -> Rebuild workspace)." -ForegroundColor White
 Write-Host "  2. Uruchom test w SWIEZYM swiecie lub daleko na nieodkrytych chunkach (unikaj chunkow zapisanych przez v5-v9)." -ForegroundColor White
