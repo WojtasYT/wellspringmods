@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:noise",
+    "noise": "wellspring:sift_sky",
+    "xz_scale": 1.15,
+    "y_scale": 0
+  }
+}

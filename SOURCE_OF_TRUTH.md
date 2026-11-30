@@ -16,7 +16,8 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
 | `workspace-caly-ponownie-26.1.2026.zip` | 7 466 376 | `669034830eac1bf8a0f98d8e1ef6c193a4b8a51d70e2d99afae61097d60e92d7` | Wcześniejszy snapshot workspace (2026-10-03 / 2026-11-26), sprzed dodania `roseatebarrens` i przed zmianą `cache_2d` → `flat_cache` w `sift_top`/`sift_floor`/`sift_tier_field`. |
 | `sift_surface_portal_v9.zip` | 11 495 | `07092facc440a07e9c789e586804c95223b51ff6bad5558fc09152ba2a0756c6` | Paczka prior-agent `v9`: `sift_surface_cap.json`, `sift_tower_column.json`, `sift_final_density.json`, `sift_carve.json` + portal Java. |
 | `sift_worldgen_restore_v10.zip` | 7 481 | `c335f65a663dbdf6ea9c974950505e68258a8543763d5db374954bbc2030` | Paczka prior-agent `v10`: przywrócenie 1:1 baseline (`ws_27_11`) w plikach `density_function`. **Jawnie odrzucona przez użytkownika jako rozwiązanie końcowe.** |
-| `sift_worldgen_v11.zip` | — | `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819` | **Nowa paczka poprawki worldgenu (`sift_worldgen_v11`)** zawierająca 21 plików `density_function/*.json` oraz instalator PowerShell z backupem, rollbackiem i naprawą uśpionego błędu biomu `Pitcher` (`deleted_mod_element`). |
+| `sift_worldgen_v11.zip` | 22 138 | `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819` | Wcześniejsza iteracja `v11` (21 plików `density_function`, podziemia zaakceptowane w teście w grze; powierzchnia i filary odrzucone przez użytkownika — zachowana historycznie). |
+| **`sift_worldgen_v12.zip`** | 28 029 | `34517567763a0c8f594aab61ec8b871bf45324badb6f90880e8f082a4db902a0` | **Docelowa poprawka worldgenu (`sift_worldgen_v12`)**: 26 plików `density_function/*.json` + instalator `INSTALACJA_SIFT_WORLDGEN_V12.ps1` z backupem, rollbackiem, usuwaniem `sift_cap_thick.json` i auto-naprawą biomu `Pitcher` (`deleted_mod_element`). |
 
 *(Wszystkie sumy SHA-256 zmierzono poleceniem `sha256sum` w bieżącej sesji.)*
 
@@ -36,6 +37,7 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
 | `sift_surface_portal_v9.zip` | `07092facc440a07e9c789e586804c95223b51ff6bad5558fc09152ba2a0756c6` |
 | `sift_worldgen_restore_v10.zip` | `c335f65a663dbdf6ea9c9749507aff769558253edf3a763d5db374954bbc2030` |
 | `sift_worldgen_v11.zip` | `6c7e19c19f216d4c3654f183e32c7ea0d135aed05f56bc3c30982b3029655819` |
+| `sift_worldgen_v12.zip` | `34517567763a0c8f594aab61ec8b871bf45324badb6f90880e8f082a4db902a0` |
 | `wellspring-0.1.4-neoforge-26.1.2 — kopia.zip` | `dea0c59297eb793351d2ff4f0a1f121950964375183cdf59b7cfe3671ae3593` |
 | `workspace-29.11.2026.zip` | `f7b41c3001dbaed4e68cf6c6867fd0dfb50b4408cb16354e8a67e937f7d54f4` |
 | `workspace-caly-ponownie-26.1.2026.zip` | `669034830eac1bf8a0f98d8e1ef6c193a4b8a51d70e2d99afae61097d60e92d7` |
@@ -62,7 +64,7 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
      - `ThesiftPortalBlock.java`
      - `ThesiftPortalShape.java`
      - `ThesiftTeleporter.java`
-   - Tekstury (w tym `chiseledrama`) są nietknięte. **Nowa poprawka `v11` nie dotyka żadnych plików Java portalu ani żadnych tekstur.**
+   - Tekstury (w tym `chiseledrama`) są nietknięte. **Zarówno `v11`, jak i docelowa poprawka `v12` nie dotykają żadnych plików Java portalu ani żadnych tekstur.**
 
 4. **Odkrycie krytyczne: aktywny generator wymiaru siedzi w `data/wellspring/dimension/thesift.json` (inline `settings`):**
    - `data/wellspring/dimension/thesift.json` (SHA-256 `a59e6898...`, identyczny w `0.1.4`, `ws_27_11` i `ws_29_11`) nie odwołuje się do `wellspring:thesift` w `worldgen/noise_settings/thesift.json` — zamiast tego posiada **wbudowany obiekt `"settings"`** zawierający:
@@ -86,4 +88,5 @@ Gałąź robocza: `arena/3faafcae-wellspringmods` (od commitu `dfc742501d67090e2
 | 2026-11-29 21:06:21 | `_backup_sift_v9` | Usunięcie 44 warstw `y` (`fissure_gate`), wprowadzenie płaskiej warstwy `sift_surface_cap` przy `sift_top` na `y ∈ [68, 112)`. |
 | 2026-11-29 21:10 (`image-14.png`, `image-15.png`) | Zrzuty z wersji `v9` | `image-14`: cienkie płaskie lewitujące płaty w powietrzu nad otchłanią + oderwane odłamki iglic. `image-15`: płaska L-ściana z okrągłymi otworami `sift_cavern` na tle zielonego `zdrowysculk`. |
 | 2026-11-29 21:22:00 | `_backup_sift_restore_v10` | Cofnięcie do baseline (`ws_27_11`) — odrzucone przez użytkownika jako rozwiązanie końcowe. |
-| **2026-11-29 (bieżąca sesja)** | **`sift_worldgen_v11`** | Naprawa `sift_towers`, usunięcie `flat_cache` na rzecz `cache_2d`, nowy rzadki żebrowany monolit `sift_spire_new`, cienka selektywna pokrywa `sift_surface_cap` w `interpolated`, **43.8× redukcja wywołań szumu** i `0` ostrzeżeń `MIN`. |
+| 2026-11-29 | `sift_worldgen_v11` | Podziemia zaakceptowane w teście użytkownika (`sift_cave_struct` w `interpolated`, `cache_2d`); powierzchnia (`sift_surface_cap` w `interpolated` → wybrzuszone pagórki i zalepione 100% otwory) oraz filary (`sift_towers` bez `detail` i z płaskimi czubkami) odrzucone w teście wizualnym. |
+| **2026-11-30 (bieżąca sesja)** | **`sift_worldgen_v12`** | Zachowane w 100% podziemia z `v11`; przywrócone i naprawione `sift_towers` (3D `sift_detail`, płynna kara `mass_edge_pen`, korona szczytowa); nowy pochylony kieł `sift_spire_new`; rozłączna pokrywa `sift_surface_cap` poza `interpolated` (`1–3` bloki grubości wszędzie, `< 0.2%` zmian dolin, szczeliny oddechowe); `0` ostrzeżeń `MIN`/`MAX` i `0` lewitujących wokseli na 4 seedach (`30.8M` wokseli w C). |
