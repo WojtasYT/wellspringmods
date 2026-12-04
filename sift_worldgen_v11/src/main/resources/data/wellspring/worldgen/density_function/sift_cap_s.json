@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "wellspring:sift_top",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": 6,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 9,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 1,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "wellspring:sift_tower_b",
+            "xz_scale": 1,
+            "y_scale": 0
+          }
+        }
+      }
+    }
+  }
+}

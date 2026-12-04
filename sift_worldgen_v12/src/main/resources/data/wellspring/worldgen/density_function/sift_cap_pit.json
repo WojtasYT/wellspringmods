@@ -1,0 +1,557 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "wellspring:sift_mass",
+  "min_inclusive": -0.09,
+  "max_exclusive": 100.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "wellspring:sift_cav_flat",
+    "min_inclusive": -0.06,
+    "max_exclusive": 100.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:abs",
+        "argument": "wellspring:sift_cap_crack2d"
+      },
+      "min_inclusive": -10.0,
+      "max_exclusive": 0.125,
+      "when_in_range": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": "minecraft:y",
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "wellspring:sift_cap_y_island",
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -1,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": 1.38,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": 1.52,
+                      "argument2": {
+                        "type": "minecraft:clamp",
+                        "input": {
+                          "type": "minecraft:add",
+                          "argument1": {
+                            "type": "minecraft:min",
+                            "argument1": {
+                              "type": "minecraft:clamp",
+                              "input": {
+                                "type": "minecraft:mul",
+                                "argument1": 45.45454545454546,
+                                "argument2": {
+                                  "type": "minecraft:add",
+                                  "argument1": {
+                                    "type": "minecraft:abs",
+                                    "argument": {
+                                      "type": "minecraft:add",
+                                      "argument1": "wellspring:sift_cap_crack2d",
+                                      "argument2": {
+                                        "type": "minecraft:mul",
+                                        "argument1": -1,
+                                        "argument2": {
+                                          "type": "minecraft:add",
+                                          "argument1": {
+                                            "type": "minecraft:mul",
+                                            "argument1": 0.044,
+                                            "argument2": {
+                                              "type": "minecraft:clamp",
+                                              "input": {
+                                                "type": "minecraft:add",
+                                                "argument1": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": 4.5,
+                                                  "argument2": {
+                                                    "type": "minecraft:cache_2d",
+                                                    "argument": {
+                                                      "type": "minecraft:noise",
+                                                      "noise": "wellspring:sift_chasm_mask",
+                                                      "xz_scale": 0.6,
+                                                      "y_scale": 0
+                                                    }
+                                                  }
+                                                },
+                                                "argument2": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": 0.35,
+                                                  "argument2": {
+                                                    "type": "minecraft:cache_2d",
+                                                    "argument": {
+                                                      "type": "minecraft:noise",
+                                                      "noise": "wellspring:sift_lid",
+                                                      "xz_scale": 1.8,
+                                                      "y_scale": 0
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "min": -1.0,
+                                              "max": 1.0
+                                            }
+                                          },
+                                          "argument2": {
+                                            "type": "minecraft:mul",
+                                            "argument1": 0.006,
+                                            "argument2": {
+                                              "type": "minecraft:cache_2d",
+                                              "argument": {
+                                                "type": "minecraft:noise",
+                                                "noise": "wellspring:sift_detail",
+                                                "xz_scale": 1.3,
+                                                "y_scale": 0
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "argument2": {
+                                    "type": "minecraft:mul",
+                                    "argument1": -1,
+                                    "argument2": {
+                                      "type": "minecraft:add",
+                                      "argument1": 0.008,
+                                      "argument2": {
+                                        "type": "minecraft:mul",
+                                        "argument1": 0.0018,
+                                        "argument2": {
+                                          "type": "minecraft:cache_2d",
+                                          "argument": {
+                                            "type": "minecraft:noise",
+                                            "noise": "wellspring:sift_detail",
+                                            "xz_scale": 2.2,
+                                            "y_scale": 0
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "min": 0.0,
+                              "max": 1.0
+                            },
+                            "argument2": {
+                              "type": "minecraft:max",
+                              "argument1": {
+                                "type": "minecraft:clamp",
+                                "input": {
+                                  "type": "minecraft:mul",
+                                  "argument1": 14.285714285714285,
+                                  "argument2": {
+                                    "type": "minecraft:add",
+                                    "argument1": {
+                                      "type": "minecraft:abs",
+                                      "argument": {
+                                        "type": "minecraft:add",
+                                        "argument1": "wellspring:sift_cap_crack2d",
+                                        "argument2": {
+                                          "type": "minecraft:mul",
+                                          "argument1": -1,
+                                          "argument2": {
+                                            "type": "minecraft:add",
+                                            "argument1": {
+                                              "type": "minecraft:mul",
+                                              "argument1": 0.044,
+                                              "argument2": {
+                                                "type": "minecraft:clamp",
+                                                "input": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": 4.5,
+                                                    "argument2": {
+                                                      "type": "minecraft:cache_2d",
+                                                      "argument": {
+                                                        "type": "minecraft:noise",
+                                                        "noise": "wellspring:sift_chasm_mask",
+                                                        "xz_scale": 0.6,
+                                                        "y_scale": 0
+                                                      }
+                                                    }
+                                                  },
+                                                  "argument2": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": 0.35,
+                                                    "argument2": {
+                                                      "type": "minecraft:cache_2d",
+                                                      "argument": {
+                                                        "type": "minecraft:noise",
+                                                        "noise": "wellspring:sift_lid",
+                                                        "xz_scale": 1.8,
+                                                        "y_scale": 0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "min": -1.0,
+                                                "max": 1.0
+                                              }
+                                            },
+                                            "argument2": {
+                                              "type": "minecraft:mul",
+                                              "argument1": 0.006,
+                                              "argument2": {
+                                                "type": "minecraft:cache_2d",
+                                                "argument": {
+                                                  "type": "minecraft:noise",
+                                                  "noise": "wellspring:sift_detail",
+                                                  "xz_scale": 1.3,
+                                                  "y_scale": 0
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "argument2": {
+                                      "type": "minecraft:mul",
+                                      "argument1": -1,
+                                      "argument2": {
+                                        "type": "minecraft:add",
+                                        "argument1": 0.008,
+                                        "argument2": {
+                                          "type": "minecraft:mul",
+                                          "argument1": 0.0018,
+                                          "argument2": {
+                                            "type": "minecraft:cache_2d",
+                                            "argument": {
+                                              "type": "minecraft:noise",
+                                              "noise": "wellspring:sift_detail",
+                                              "xz_scale": 2.2,
+                                              "y_scale": 0
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "min": 0.0,
+                                "max": 1.0
+                              },
+                              "argument2": {
+                                "type": "minecraft:mul",
+                                "argument1": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:mul",
+                                    "argument1": 45.45454545454546,
+                                    "argument2": {
+                                      "type": "minecraft:add",
+                                      "argument1": {
+                                        "type": "minecraft:abs",
+                                        "argument": {
+                                          "type": "minecraft:add",
+                                          "argument1": "wellspring:sift_cap_crack2d",
+                                          "argument2": {
+                                            "type": "minecraft:mul",
+                                            "argument1": -1,
+                                            "argument2": {
+                                              "type": "minecraft:add",
+                                              "argument1": {
+                                                "type": "minecraft:mul",
+                                                "argument1": 0.044,
+                                                "argument2": {
+                                                  "type": "minecraft:clamp",
+                                                  "input": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": 4.5,
+                                                      "argument2": {
+                                                        "type": "minecraft:cache_2d",
+                                                        "argument": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "wellspring:sift_chasm_mask",
+                                                          "xz_scale": 0.6,
+                                                          "y_scale": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "argument2": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": 0.35,
+                                                      "argument2": {
+                                                        "type": "minecraft:cache_2d",
+                                                        "argument": {
+                                                          "type": "minecraft:noise",
+                                                          "noise": "wellspring:sift_lid",
+                                                          "xz_scale": 1.8,
+                                                          "y_scale": 0
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "min": -1.0,
+                                                  "max": 1.0
+                                                }
+                                              },
+                                              "argument2": {
+                                                "type": "minecraft:mul",
+                                                "argument1": 0.006,
+                                                "argument2": {
+                                                  "type": "minecraft:cache_2d",
+                                                  "argument": {
+                                                    "type": "minecraft:noise",
+                                                    "noise": "wellspring:sift_detail",
+                                                    "xz_scale": 1.3,
+                                                    "y_scale": 0
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "argument2": {
+                                        "type": "minecraft:mul",
+                                        "argument1": -1,
+                                        "argument2": {
+                                          "type": "minecraft:add",
+                                          "argument1": 0.008,
+                                          "argument2": {
+                                            "type": "minecraft:mul",
+                                            "argument1": 0.0018,
+                                            "argument2": {
+                                              "type": "minecraft:cache_2d",
+                                              "argument": {
+                                                "type": "minecraft:noise",
+                                                "noise": "wellspring:sift_detail",
+                                                "xz_scale": 2.2,
+                                                "y_scale": 0
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "min": 0.0,
+                                  "max": 1.0
+                                },
+                                "argument2": {
+                                  "type": "minecraft:max",
+                                  "argument1": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:mul",
+                                      "argument1": 33.333333333333336,
+                                      "argument2": {
+                                        "type": "minecraft:add",
+                                        "argument1": {
+                                          "type": "minecraft:abs",
+                                          "argument": "wellspring:sift_cap_crack2d"
+                                        },
+                                        "argument2": {
+                                          "type": "minecraft:mul",
+                                          "argument1": -1,
+                                          "argument2": 0.035
+                                        }
+                                      }
+                                    },
+                                    "min": 0.0,
+                                    "max": 1.0
+                                  },
+                                  "argument2": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:mul",
+                                      "argument1": 20.0,
+                                      "argument2": {
+                                        "type": "minecraft:add",
+                                        "argument1": 0.075,
+                                        "argument2": {
+                                          "type": "minecraft:mul",
+                                          "argument1": -1,
+                                          "argument2": "wellspring:sift_cav_flat"
+                                        }
+                                      }
+                                    },
+                                    "min": 0.0,
+                                    "max": 1.0
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "argument2": {
+                            "type": "minecraft:mul",
+                            "argument1": 0.04,
+                            "argument2": "wellspring:sift_cap_det2d"
+                          }
+                        },
+                        "min": 0.0,
+                        "max": 1.0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "wellspring:sift_cap_y_island",
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": "minecraft:y"
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": 90.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:add",
+                    "argument1": "wellspring:sift_cap_crack2d",
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -1,
+                      "argument2": {
+                        "type": "minecraft:add",
+                        "argument1": {
+                          "type": "minecraft:mul",
+                          "argument1": 0.044,
+                          "argument2": {
+                            "type": "minecraft:clamp",
+                            "input": {
+                              "type": "minecraft:add",
+                              "argument1": {
+                                "type": "minecraft:mul",
+                                "argument1": 4.5,
+                                "argument2": {
+                                  "type": "minecraft:cache_2d",
+                                  "argument": {
+                                    "type": "minecraft:noise",
+                                    "noise": "wellspring:sift_chasm_mask",
+                                    "xz_scale": 0.6,
+                                    "y_scale": 0
+                                  }
+                                }
+                              },
+                              "argument2": {
+                                "type": "minecraft:mul",
+                                "argument1": 0.35,
+                                "argument2": {
+                                  "type": "minecraft:cache_2d",
+                                  "argument": {
+                                    "type": "minecraft:noise",
+                                    "noise": "wellspring:sift_lid",
+                                    "xz_scale": 1.8,
+                                    "y_scale": 0
+                                  }
+                                }
+                              }
+                            },
+                            "min": -1.0,
+                            "max": 1.0
+                          }
+                        },
+                        "argument2": {
+                          "type": "minecraft:mul",
+                          "argument1": 0.006,
+                          "argument2": {
+                            "type": "minecraft:cache_2d",
+                            "argument": {
+                              "type": "minecraft:noise",
+                              "noise": "wellspring:sift_detail",
+                              "xz_scale": 1.3,
+                              "y_scale": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -1,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": 0.008,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": 0.0018,
+                      "argument2": {
+                        "type": "minecraft:cache_2d",
+                        "argument": {
+                          "type": "minecraft:noise",
+                          "noise": "wellspring:sift_detail",
+                          "xz_scale": 2.2,
+                          "y_scale": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 40.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "wellspring:sift_cav_flat",
+                "argument2": 0.06
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": 25.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": 0.125,
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -1,
+                  "argument2": {
+                    "type": "minecraft:abs",
+                    "argument": "wellspring:sift_cap_crack2d"
+                  }
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 16.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "wellspring:sift_mass",
+                "argument2": 0.09
+              }
+            }
+          }
+        }
+      },
+      "when_out_of_range": -1.0
+    },
+    "when_out_of_range": -1.0
+  },
+  "when_out_of_range": -1.0
+}

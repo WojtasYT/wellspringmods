@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": 92.0,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 22.0,
+      "argument2": {
+        "type": "minecraft:cache_2d",
+        "argument": {
+          "type": "minecraft:noise",
+          "noise": "wellspring:sift_mesa_cap",
+          "xz_scale": 0.3,
+          "y_scale": 0
+        }
+      }
+    }
+  }
+}

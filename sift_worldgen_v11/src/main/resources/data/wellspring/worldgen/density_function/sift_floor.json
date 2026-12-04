@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "wellspring:sift_floor_n",
+        "xz_scale": 1,
+        "y_scale": 0
+      },
+      "min_inclusive": -10,
+      "max_exclusive": -0.3,
+      "when_in_range": 8,
+      "when_out_of_range": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:noise",
+          "noise": "wellspring:sift_floor_n",
+          "xz_scale": 1,
+          "y_scale": 0
+        },
+        "min_inclusive": -0.3,
+        "max_exclusive": 0.25,
+        "when_in_range": 16,
+        "when_out_of_range": 26
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 2.2,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "wellspring:sift_land",
+        "xz_scale": 1,
+        "y_scale": 0
+      }
+    }
+  }
+}

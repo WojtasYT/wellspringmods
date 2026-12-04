@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "wellspring:sift_top",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": 16,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 52,
+        "argument2": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:mul",
+            "argument1": 2.5,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "wellspring:sift_spire_new_mask",
+              "argument2": -0.54
+            }
+          },
+          "min": 0,
+          "max": 1
+        }
+      }
+    }
+  }
+}

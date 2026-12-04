@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "wellspring:sift_cap_y",
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -4.0,
+      "argument2": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 5.5,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "wellspring:sift_mass",
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1,
+              "argument2": 0.02
+            }
+          }
+        },
+        "min": 0.0,
+        "max": 1.0
+      }
+    }
+  }
+}
